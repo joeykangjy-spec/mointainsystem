@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ground: #f6f7f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf1ee;
+  --bg-inset: #e4ebe6;
+
+  --ink-primary: #141a17;
+  --ink-secondary: #3c4a42;
+  --ink-muted: #56665d;
+
+  --pine-950: #0f3026;
+  --pine-900: #164235;
+  --pine-800: #1e5645;
+  --pine-700: #256b56;
+  --pine-100: #d8ebe3;
+  --pine-50: #edf6f2;
+
+  --border-hairline: #d4ddd6;
+  --border-strong: #93a499;
+
+  --status-success: #166544;
+  --status-success-bg: #eaf7f0;
+  --status-info: #1b5482;
+  --status-info-bg: #edf5fc;
+  --status-warn: #b44b0c;
+  --status-warn-bg: #fef3eb;
+  --status-error: #b42318;
+  --status-error-bg: #fef2f2;
+
+  --focus-ring: #d97706;
+  --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--ink-primary);
+  background-color: var(--bg-ground);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html.large-text {
+  font-size: 19px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-ground);
+  color: var(--ink-primary);
+  line-height: 1.6;
+}
+
+/* Themed browser surfaces */
+::selection {
+  background-color: var(--pine-100);
+  color: var(--pine-950);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--pine-900);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle topographic contour motif ONLY for header / pass structural bands */
+.topo-band {
+  background-color: var(--pine-900);
+  background-image: url("data:image/svg+xml,%3Csvg width='320' height='160' viewBox='0 0 320 160' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M-20 120C40 80 90 140 160 100C230 60 280 110 340 70' stroke='%23FFFFFF' stroke-opacity='0.07' stroke-width='1.2'/%3E%3Cpath d='M-20 85C50 45 105 110 175 65C245 20 290 80 340 35' stroke='%23FFFFFF' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Cpath d='M-20 150C55 115 115 160 190 125C255 95 300 135 340 105' stroke='%23FFFFFF' stroke-opacity='0.05' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 320px 160px;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-muted);
+}
+
+/* Smooth restrained state transitions */
+@keyframes reveal-up {
+  from {
+    opacity: 0.01;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-step {
+  animation: reveal-up 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-step {
+    animation: none;
+  }
+}
+
+/* Print stylesheet for Offline Mountain Pass PDF */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-pass {
+    box-shadow: none !important;
+    border: 1px solid #141a17 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+}

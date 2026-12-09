@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T14:08:00+08:00",
+  "title": "Design System: 山行通 Taiwan Trail Pass",
+  "extensions": {
+    "colorMeta": {
+      "cypress-pine": {
+        "role": "primary",
+        "displayName": "Deep Cypress Pine",
+        "canonical": "#164235",
+        "tonalRamp": ["#0a211a", "#0f3026", "#164235", "#1e5645", "#2b735d", "#6ea391", "#c2dcd1", "#edf6f2"]
+      },
+      "topographic-ground": {
+        "role": "neutral",
+        "displayName": "Topographic Ground",
+        "canonical": "#f6f7f4",
+        "tonalRamp": ["#141a17", "#2b3530", "#3c4a42", "#56665d", "#93a499", "#d4ddd6", "#edf1ee", "#f6f7f4"]
+      },
+      "status-warn": {
+        "role": "secondary",
+        "displayName": "Trail Marker Vermilion",
+        "canonical": "#b44b0c",
+        "tonalRamp": ["#4c1d05", "#7a3008", "#9a3c09", "#b44b0c", "#d96b27", "#eb9e68", "#f3c7a7", "#fef3eb"]
+      },
+      "status-error": {
+        "role": "tertiary",
+        "displayName": "Blocking Error Red",
+        "canonical": "#b42318",
+        "tonalRamp": ["#55100b", "#7a1610", "#991b1b", "#b42318", "#d92d20", "#f07c74", "#f4b8b8", "#fef2f2"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Page Headline", "purpose": "Primary screen heading across S1–S7." },
+      "title": { "displayName": "Section & Route Title", "purpose": "Route card titles, step headings, and modal titles." },
+      "body": { "displayName": "Operational Body", "purpose": "Readable instructional copy and form labels (16px default, 19px in A+ mode)." },
+      "label": { "displayName": "Telemetry & Badge Label", "purpose": "Triple-encoded status pills, calendar cells, and metadata." }
+    },
+    "shadows": [
+      { "name": "sticky-footer", "value": "0 -4px 16px rgba(20, 26, 23, 0.08)", "purpose": "Subtle separation for fixed mobile thumb-zone CTA bars." },
+      { "name": "dialog-overlay", "value": "0 20px 25px -5px rgba(20, 26, 23, 0.14)", "purpose": "Elevation for modal drawers (auth, saved roster picker, partial member drop)." }
+    ],
+    "motion": [
+      { "name": "step-reveal", "value": "180ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Restrained state reveal when advancing wizard steps or opening drawers." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast primary task progression button (≥48px height).",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">開始填寫申請</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: none; border-radius: 4px; background: var(--pine-900, #164235); color: #ffffff; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: var(--pine-800, #1e5645); } .ds-btn-primary:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Action Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Cypress-tinted secondary button for collaboration and offline pass shortcuts.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">從常用隊員庫帶入</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid #164235; border-radius: 4px; background: #edf6f2; color: #164235; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-secondary:hover { background: #d8ebe3; } .ds-btn-secondary:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }"
+    },
+    {
+      "name": "Triple-Encoded Grade Badge",
+      "kind": "chip",
+      "refersTo": "grade-badge",
+      "description": "Taiwan alpine difficulty badge combining color, geometric symbol, and label.",
+      "html": "<span class=\"ds-grade-b\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><polygon points=\"6,1 11,6 6,11 1,6\" fill=\"currentColor\"/></svg>B 級・高海拔百岳</span>",
+      "css": ".ds-grade-b { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 4px; border: 1px solid #b7d4ec; background: #edf5fc; color: #164a73; font-size: 12px; font-weight: 600; }"
+    },
+    {
+      "name": "Text Input Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "High-contrast 46px accessible input with cypress caret and amber focus ring.",
+      "html": "<input class=\"ds-input\" type=\"text\" value=\"A123456789\" aria-label=\"身分證字號\" />",
+      "css": ".ds-input { min-height: 46px; width: 100%; padding: 10px 12px; border: 1px solid #93a499; border-radius: 4px; background: #ffffff; color: #141a17; font-size: 16px; font-variant-numeric: tabular-nums; caret-color: #164235; } .ds-input:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }"
+    },
+    {
+      "name": "Mountain Pass Header Band",
+      "kind": "custom",
+      "refersTo": "mountain-pass-header",
+      "description": "Committed deep cypress header band for the unified Mountain Pass and offline QR permit.",
+      "html": "<div class=\"ds-pass-head\"><div class=\"ds-pass-meta\"><span>主案號 TW-2026-YS8492</span><span>核准有效</span></div><div class=\"ds-pass-title\">玉山主峰線（排雲山莊）</div><div class=\"ds-pass-dates\">10/18（日）— 10/19（一）・全隊 3 人</div></div>",
+      "css": ".ds-pass-head { padding: 20px; border-radius: 8px; background: #164235; color: #ffffff; } .ds-pass-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #d8ebe3; font-variant-numeric: tabular-nums; } .ds-pass-title { margin-top: 8px; font-size: 22px; font-weight: 700; } .ds-pass-dates { margin-top: 4px; font-size: 14px; color: #d8ebe3; font-variant-numeric: tabular-nums; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sunlit Topographic Permit",
+    "overview": "Taiwan Trail Pass treats alpine registration like a precision field survey sheet and a dependable civic document—never a promotional travel site and never a cramped bureaucratic table. Every surface is built to stay calm under lottery pressure and effortlessly legible under harsh mountain sunlight, including for 50–70 year old Taiwanese hikers using enlarged text.",
+    "keyCharacteristics": [
+      "High-contrast sunlight & senior legibility (WCAG AA/AAA, one-tap A+ 19px root scale)",
+      "Triple-encoded semantics (color + geometric icon + explicit Traditional Chinese label)",
+      "Standard, rock-solid Operate-mode controls with generous 44–50px touch targets",
+      "Tabular numerals across all dates, elevations, quotas, and official permit IDs"
+    ],
+    "rules": [
+      { "name": "The Triple-Encoding Rule", "body": "No status (difficulty grade, quota state, permit approval, or error) may rely on color alone; every indicator pairs hue with a geometric icon and explicit text.", "section": "colors" },
+      { "name": "The Tinted-On-Dark Rule", "body": "Secondary text on Deep Cypress Pine surfaces uses soft pine-tinted white (#d8ebe3 / #c2dcd1), never dull neutral gray.", "section": "colors" },
+      { "name": "The Tabular Telemetry Rule", "body": "Every altitude, date, permit ID, phone number, and bed count sets font-variant-numeric: tabular-nums so columns and countdowns align without jitter.", "section": "typography" },
+      { "name": "The Zero-Eyebrow Rule", "body": "Never place small uppercase kickers or eyebrows above headings; the heading speaks directly.", "section": "typography" },
+      { "name": "The Flat Ledger Rule", "body": "Content sections sit flush on paper-surface separated by 1px horizontal dividers; never stack cards inside cards.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do preserve ≥44×44px touch targets and test every screen with A+ large-text mode enabled (19px root).",
+      "Do use 1px divide-y horizontal rules inside a single container rather than nesting cards.",
+      "Do show explicit recovery paths in every error and exception state.",
+      "Do use lucide-react stroke icons consistently across all controls and status indicators."
+    ],
+    "donts": [
+      "Don't place kickers or eyebrows above headings.",
+      "Don't use thick colored border-left or border-right stripes (>1px) on alerts or callouts.",
+      "Don't replace icons with Unicode emojis.",
+      "Don't add decorative page-load choreography or glassmorphism overlays on working screens."
+    ]
+  }
+}
